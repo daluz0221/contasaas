@@ -1,0 +1,178 @@
+---
+import Layout from "../layout/layout.astro";
+import { site } from "../config/site.config";
+import { breadcrumbSchema } from "../lib/structuredData";
+
+const lastUpdated = "Mayo de 2026";
+---
+
+<Layout
+	title="Política de tratamiento de datos personales | Contaluz"
+	description="Política de tratamiento de datos personales de Contaluz conforme a la Ley 1581 de 2012, el Decreto 1377 de 2013 y el Decreto Único 1074 de 2015."
+	canonical="/tratamiento-datos"
+	activeNav="none"
+	structuredData={breadcrumbSchema([
+		{ name: "Inicio", path: "/" },
+		{ name: "Tratamiento de datos", path: "/tratamiento-datos" },
+	])}
+>
+	<section class="border-b border-slate-200 bg-[#001F5C] text-white">
+		<div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+			<p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary">Documento legal</p>
+			<h1 class="mt-2 font-heading text-3xl font-bold leading-tight sm:text-4xl">Política de tratamiento de datos personales</h1>
+			<p class="mt-3 text-sm text-white/85">
+				Documento expedido en cumplimiento del artículo 17, literal k) de la Ley 1581 de 2012 y del artículo 13 del Decreto 1377 de 2013
+				(compilado en el Decreto 1074 de 2015), aplicable al ejercicio profesional de la contaduría pública en Colombia. Texto modelo
+				sujeto a revisión jurídica antes de su publicación definitiva.
+			</p>
+			<p class="mt-4 text-[11px] uppercase tracking-[0.12em] text-slate-300">Última actualización: {lastUpdated}</p>
+		</div>
+	</section>
+
+	<section class="bg-surface py-12 sm:py-14">
+		<article class="mx-auto max-w-3xl space-y-8 px-4 sm:px-6">
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">1. Identificación del Responsable</h2>
+				<dl class="mt-4 space-y-2 text-sm text-slate-600">
+					<div><dt class="inline font-semibold text-slate-800">Razón social: </dt><dd class="inline">{site.branding.legalName}.</dd></div>
+					<div><dt class="inline font-semibold text-slate-800">Nombre comercial: </dt><dd class="inline">{site.branding.name}.</dd></div>
+					<div><dt class="inline font-semibold text-slate-800">Profesional vinculada: </dt><dd class="inline">{site.professional.fullName} — {site.professional.title}, T.P. {site.professional.tarjetaJCC} (Junta Central de Contadores).</dd></div>
+					<div><dt class="inline font-semibold text-slate-800">Domicilio: </dt><dd class="inline">{site.professional.location.addressLine}, departamento de Antioquia, República de Colombia.</dd></div>
+					<div><dt class="inline font-semibold text-slate-800">Correo de notificaciones: </dt><dd class="inline"><a class="text-primary underline hover:text-[#001a4d]" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</dd></div>
+					<div><dt class="inline font-semibold text-slate-800">Teléfono / WhatsApp: </dt><dd class="inline">{site.contact.phone}.</dd></div>
+				</dl>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">2. Definiciones</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					Para los efectos de la presente política, se aplicarán las definiciones contenidas en el artículo 3 de la Ley 1581 de 2012 y en
+					el artículo 3 del Decreto 1377 de 2013, en particular: Autorización, Aviso de Privacidad, Base de Datos, Dato Personal, Dato
+					Público, Dato Privado, Dato Semiprivado, Dato Sensible, Encargado del Tratamiento, Responsable del Tratamiento, Titular y
+					Tratamiento.
+				</p>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">3. Principios rectores</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					{site.branding.name} aplica los principios establecidos en el artículo 4 de la Ley 1581 de 2012:
+				</p>
+				<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+					<li><strong class="text-slate-800">Legalidad:</strong> el tratamiento es una actividad reglada por la ley.</li>
+					<li><strong class="text-slate-800">Finalidad:</strong> obedece a finalidades legítimas, informadas al Titular.</li>
+					<li><strong class="text-slate-800">Libertad:</strong> requiere consentimiento previo, expreso e informado del Titular.</li>
+					<li><strong class="text-slate-800">Veracidad o calidad:</strong> la información tratada será veraz, completa, exacta y actualizada.</li>
+					<li><strong class="text-slate-800">Transparencia:</strong> se garantiza al Titular el derecho a obtener información sobre sus datos.</li>
+					<li><strong class="text-slate-800">Acceso y circulación restringida:</strong> el tratamiento se sujeta a los límites legales y a la naturaleza del dato.</li>
+					<li><strong class="text-slate-800">Seguridad:</strong> se aplican medidas técnicas, humanas y administrativas necesarias.</li>
+					<li><strong class="text-slate-800">Confidencialidad:</strong> reserva sobre la información, incluso después de finalizado el tratamiento.</li>
+				</ul>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">4. Categorías de Titulares</h2>
+				<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+					<li><strong class="text-slate-800">Clientes y prospectos</strong> (personas naturales y representantes legales de personas jurídicas).</li>
+					<li><strong class="text-slate-800">Proveedores y aliados</strong> contratados por {site.branding.name}.</li>
+					<li><strong class="text-slate-800">Visitantes del sitio web</strong> y suscriptores a comunicaciones.</li>
+					<li><strong class="text-slate-800">Personal vinculado</strong>, en lo que corresponda, conforme a la legislación laboral y de seguridad social.</li>
+				</ul>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">5. Finalidades específicas</h2>
+				<div class="mt-4 overflow-x-auto rounded-md border border-slate-100">
+					<table class="w-full min-w-[280px] text-left text-sm text-slate-600">
+						<thead class="bg-slate-50 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+							<tr>
+								<th class="px-4 py-3">Finalidad</th>
+								<th class="px-4 py-3">Descripción</th>
+							</tr>
+						</thead>
+						<tbody class="divide-y divide-slate-100">
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Atención y gestión comercial</td>
+								<td class="px-4 py-3">Responder consultas, agendar citas, elaborar cotizaciones y propuestas de servicio.</td>
+							</tr>
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Ejecución contractual</td>
+								<td class="px-4 py-3">Prestación de servicios contables, tributarios, de nómina, NIIF y auditoría conforme a la Ley 43 de 1990.</td>
+							</tr>
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Cumplimiento tributario</td>
+								<td class="px-4 py-3">Atención de obligaciones ante la DIAN, alcaldías municipales (ICA), gobernaciones y demás entes.</td>
+							</tr>
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Reportes a autoridades</td>
+								<td class="px-4 py-3">SIC, UGPP, Junta Central de Contadores, Superintendencia de Sociedades y entidades de control que lo requieran por ley.</td>
+							</tr>
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Comunicaciones informativas</td>
+								<td class="px-4 py-3">Calendarios, novedades normativas y boletines, previa autorización del Titular.</td>
+							</tr>
+							<tr>
+								<td class="px-4 py-3 font-medium text-slate-800">Mejora del sitio</td>
+								<td class="px-4 py-3">Análisis estadístico anonimizado y mantenimiento técnico del sitio.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">6. Tratamiento de datos sensibles y de menores</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					En los términos del artículo 5 de la Ley 1581 de 2012 y del artículo 6 del Decreto 1377 de 2013, el tratamiento de datos sensibles
+					está prohibido salvo autorización expresa, informada y específica del Titular o cuando proceda alguna de las excepciones legales.
+					En lo relativo a niñas, niños y adolescentes, se aplicará el Decreto 1377 de 2013, garantizando el respeto del interés superior y
+					la prevalencia de sus derechos fundamentales.
+				</p>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">7. Procedimiento para ejercer derechos</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					El Titular, sus causahabientes o representante podrán presentar consultas y reclamos al correo{" "}
+					<a class="font-semibold text-primary underline hover:text-[#001a4d]" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>{" "}
+					o por escrito al domicilio del Responsable. La solicitud deberá contener: nombres y apellidos, identificación, descripción de los
+					hechos, pretensión, dirección física o electrónica de notificación y los documentos de soporte.
+				</p>
+				<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
+					<li><strong class="text-slate-800">Consulta — art. 14, Ley 1581/2012:</strong> respuesta en máximo diez (10) días hábiles, prorrogables por cinco (5) días hábiles adicionales debidamente sustentados.</li>
+					<li><strong class="text-slate-800">Reclamo — art. 15, Ley 1581/2012:</strong> respuesta en máximo quince (15) días hábiles, prorrogables por ocho (8) días hábiles adicionales. Si el reclamo está incompleto, se requerirá al Titular dentro de los cinco (5) días siguientes para subsanar.</li>
+					<li><strong class="text-slate-800">Requisito previo SIC:</strong> conforme al artículo 16 de la Ley 1581 de 2012, el Titular deberá agotar el trámite ante el Responsable antes de elevar queja ante la Superintendencia de Industria y Comercio.</li>
+				</ul>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">8. Seguridad de la información</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					{site.branding.name} implementa medidas razonables para garantizar la confidencialidad, integridad y disponibilidad de los datos:
+					controles de acceso, copias de seguridad, almacenamiento cifrado cuando aplique, contratos con encargados y deber de reserva del
+					personal vinculado. Adicionalmente, la información contable y tributaria se ampara en el secreto profesional consagrado en la Ley
+					43 de 1990 y en el régimen de delitos informáticos previsto en la Ley 1273 de 2009.
+				</p>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">9. Vigencia, conservación y modificaciones</h2>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600">
+					Las bases de datos administradas por {site.branding.name} permanecerán activas mientras subsistan las finalidades autorizadas y los
+					plazos legales mínimos de conservación previstos en la legislación contable, tributaria y comercial. Esta política rige a partir
+					de su publicación; cualquier cambio sustancial será informado al Titular por los canales habituales antes de su entrada en vigor,
+					conforme al artículo 14 del Decreto 1377 de 2013.
+				</p>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-[#001A52] p-6 text-white shadow-sm sm:p-8">
+				<h2 class="font-heading text-xl font-semibold sm:text-2xl">Documentos relacionados</h2>
+				<ul class="mt-4 space-y-2 text-sm text-white/90">
+					<li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/privacidad">Política de privacidad</a></li>
+					<li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/cookies">Política de cookies</a></li>
+					<li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/terminos">Términos y condiciones de uso</a></li>
+				</ul>
+			</div>
+		</article>
+	</section>
+</Layout>

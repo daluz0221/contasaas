@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+	--color-primary: #002366;
+	--color-secondary: #C5A021;
+	--color-tertiary: #2D5A27;
+	--color-neutral: #F8F9FA;
+	--color-surface: #EDEFF2;
+	--font-heading: "Noto Serif", serif;
+	--font-body: "Inter", sans-serif;
+}
+
+:where(a, button, summary):focus-visible {
+	outline: 3px solid #E07856;
+	outline-offset: 3px;
+	border-radius: 0.25rem;
+}

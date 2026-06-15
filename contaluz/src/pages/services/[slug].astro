@@ -1,0 +1,255 @@
+---
+import Layout from "../../layout/layout.astro";
+import { site } from "../../config/site.config";
+import { breadcrumbSchema, faqPageSchema, serviceSchema } from "../../lib/structuredData";
+
+const { slug = "tributario" } = Astro.params;
+
+const catalog = {
+	tributario: {
+		title: "Asesoría Tributaria Integral",
+		subtitle: "Optimice su carga fiscal y garantice el cumplimiento normativo con una estrategia diseñada para el contexto legal colombiano.",
+	},
+	"contabilidad-pymes": {
+		title: "Contabilidad Estratégica para Pymes",
+		subtitle: "Construimos reportes confiables para mejorar decisiones financieras y sostener el crecimiento de su operación.",
+	},
+	niif: {
+		title: "Implementación NIIF",
+		subtitle: "Convergencia técnica para estandarizar información y elevar la calidad de la gestión financiera.",
+	},
+	nomina: {
+		title: "Gestión de Nómina y Seguridad Social",
+		subtitle: "Control riguroso de novedades, liquidaciones y obligaciones para proteger la operación y el equipo humano.",
+	},
+	renta: {
+		title: "Declaración de Renta",
+		subtitle: "Acompañamiento experto para personas naturales y empresas con foco en transparencia y optimización fiscal.",
+	},
+	auditoria: {
+		title: "Auditoría Financiera",
+		subtitle: "Evaluación independiente para fortalecer controles internos y credibilidad institucional.",
+	},
+} as const;
+
+const current = catalog[slug as keyof typeof catalog] ?? catalog.tributario;
+const currentService = site.services.find((service) => service.slug === slug) ?? site.services[0];
+const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(`Hola, quiero agendar una consultoría sobre ${current.title}.`)}`;
+const faqs = [
+	{
+		question: "¿Con cuánta anterioridad debo iniciar el proceso?",
+		answer: "Idealmente entre 4 y 6 semanas antes del vencimiento para garantizar análisis completo.",
+	},
+	{
+		question: "¿Qué sucede si tengo una sanción pendiente con la DIAN?",
+		answer: "Diseñamos un plan de regularización y estrategia de mitigación de impactos con enfoque legal.",
+	},
+];
+
+export function getStaticPaths() {
+	const slugs = ["tributario", "contabilidad-pymes", "niif", "nomina", "renta", "auditoria"];
+	return slugs.map((slug) => ({ params: { slug } }));
+}
+---
+
+<Layout
+	title={`${current.title} | Contaluz`}
+	description={current.subtitle}
+	canonical={`/services/${slug}`}
+	activeNav="services"
+	structuredData={[
+		breadcrumbSchema([
+			{ name: "Inicio", path: "/" },
+			{ name: "Servicios", path: "/services" },
+			{ name: current.title, path: `/services/${slug}` },
+		]),
+		serviceSchema(currentService),
+		faqPageSchema(faqs),
+	]}
+>
+	<section class="relative overflow-hidden bg-primary text-white">
+		<img
+			src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1400&q=80"
+			alt=""
+			width="1400"
+			height="933"
+			loading="eager"
+			decoding="async"
+			class="absolute inset-0 h-full w-full object-cover"
+		/>
+		<div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,35,102,.94),rgba(0,35,102,.78))]" aria-hidden="true"></div>
+		<div class="relative mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 md:py-16">
+			<p class="mb-4 inline-flex bg-[#19478E] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-200">Soluciones corporativas</p>
+			<h1 class="max-w-3xl font-heading text-4xl font-bold leading-tight sm:text-5xl">{current.title}</h1>
+			<p class="mt-4 max-w-2xl text-sm text-slate-200">{current.subtitle}</p>
+			<a
+				href={whatsappUrl}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="mt-6 inline-flex items-center justify-center rounded-md bg-secondary px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-primary"
+			>
+				Agendar vía WhatsApp
+			</a>
+		</div>
+	</section>
+
+	<section class="bg-[#EEF2F7] py-14">
+		<div class="mx-auto grid w-full max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_320px]">
+		<div class="space-y-12">
+			<div>
+				<h2 class="border-l-2 border-secondary pl-3 font-heading text-3xl font-semibold text-primary">Para quién es</h2>
+				<div class="mt-5 grid gap-4 sm:grid-cols-2">
+					<article class="rounded-md border border-slate-200 bg-white p-5">
+						<h3 class="font-heading text-2xl font-semibold text-primary">Empresas Nacionales</h3>
+						<p class="mt-3 text-sm text-slate-600">Organizaciones que buscan una planeación fiscal robusta y cumplimiento riguroso ante la DIAN.</p>
+					</article>
+					<article class="rounded-md border border-slate-200 bg-white p-5">
+						<h3 class="font-heading text-2xl font-semibold text-primary">Inversionistas y HNWI</h3>
+						<p class="mt-3 text-sm text-slate-600">Personas con alto patrimonio que requieren optimizar estructura fiscal y transparencia legal.</p>
+					</article>
+				</div>
+			</div>
+
+			<div class="rounded-md bg-[#001A52] px-7 py-10 text-white shadow-sm sm:px-10 sm:py-12">
+				<h2 class="font-heading text-3xl font-semibold tracking-tight text-white">Qué incluye el servicio</h2>
+				<div class="mt-10 grid gap-x-10 gap-y-10 sm:grid-cols-2">
+					<div class="flex items-start gap-5">
+						<span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#E7C84A] text-[#E7C84A]">
+							<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+							</svg>
+						</span>
+						<div class="min-w-0 space-y-2.5">
+							<p class="text-lg font-semibold leading-snug text-white">Diagnóstico Tributario Inicial</p>
+							<p class="text-sm leading-relaxed text-white/75">Evaluación completa de su situación fiscal actual.</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-5">
+						<span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#E7C84A] text-[#E7C84A]">
+							<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+							</svg>
+						</span>
+						<div class="min-w-0 space-y-2.5">
+							<p class="text-lg font-semibold leading-snug text-white">Preparación de Declaraciones</p>
+							<p class="text-sm leading-relaxed text-white/75">Renta, IVA, ICA y Retención en la fuente.</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-5">
+						<span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#E7C84A] text-[#E7C84A]">
+							<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+							</svg>
+						</span>
+						<div class="min-w-0 space-y-2.5">
+							<p class="text-lg font-semibold leading-snug text-white">Reportes de Información Exógena</p>
+							<p class="text-sm leading-relaxed text-white/75">Cruce de datos preciso para evitar discrepancias.</p>
+						</div>
+					</div>
+					<div class="flex items-start gap-5">
+						<span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 border-[#E7C84A] text-[#E7C84A]">
+							<svg viewBox="0 0 24 24" class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path>
+							</svg>
+						</span>
+						<div class="min-w-0 space-y-2.5">
+							<p class="text-lg font-semibold leading-snug text-white">Asesoría Permanente</p>
+							<p class="text-sm leading-relaxed text-white/75">Consultas ilimitadas sobre cambios en la normativa.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="pt-4">
+				<h2 class="font-heading text-3xl font-semibold text-primary">Nuestro Proceso Metódico</h2>
+				<div class="relative mt-10 space-y-10 pb-2">
+					<!-- Línea vertical continua por el centro de las pastillas (referencia diseño) -->
+					<div
+						class="pointer-events-none absolute left-6 top-7 bottom-7 w-px -translate-x-1/2 bg-[#D1D6E3]"
+						aria-hidden="true"
+					></div>
+
+					<div class="relative flex gap-6">
+						<div class="relative z-10 flex w-12 shrink-0 justify-center pt-0.5">
+							<span
+								class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-primary bg-white text-xs font-bold tabular-nums tracking-tight text-primary shadow-sm"
+								>01</span>
+						</div>
+						<div class="min-w-0 pb-1">
+							<h3 class="font-heading text-xl font-semibold text-primary sm:text-2xl">Análisis de Información</h3>
+							<p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+								Recopilamos y auditamos sus estados financieros y registros contables para identificar oportunidades de mejora inmediata.
+							</p>
+						</div>
+					</div>
+					<div class="relative flex gap-6">
+						<div class="relative z-10 flex w-12 shrink-0 justify-center pt-0.5">
+							<span
+								class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-primary bg-white text-xs font-bold tabular-nums tracking-tight text-primary shadow-sm"
+								>02</span>
+						</div>
+						<div class="min-w-0 pb-1">
+							<h3 class="font-heading text-xl font-semibold text-primary sm:text-2xl">Diseño Estratégico</h3>
+							<p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+								Elaboramos un mapa de ruta fiscal que aprovecha todos los beneficios legales disponibles sin comprometer la seguridad jurídica.
+							</p>
+						</div>
+					</div>
+					<div class="relative flex gap-6">
+						<div class="relative z-10 flex w-12 shrink-0 justify-center pt-0.5">
+							<span
+								class="inline-flex size-11 shrink-0 items-center justify-center rounded-md border border-primary bg-white text-xs font-bold tabular-nums tracking-tight text-primary shadow-sm"
+								>03</span>
+						</div>
+						<div class="min-w-0">
+							<h3 class="font-heading text-xl font-semibold text-primary sm:text-2xl">Ejecución y Presentación</h3>
+							<p class="mt-2.5 text-sm leading-relaxed text-slate-600">
+								Realizamos la presentación formal ante los entes de control con documentación de soporte rigurosamente organizada.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="border-t border-[#D6DCE8] pt-8">
+				<h2 class="font-heading text-3xl font-semibold text-primary">Preguntas Frecuentes</h2>
+				<div class="mt-5 space-y-4">
+					{
+						faqs.map((faq) => (
+							<details class="rounded-md border border-slate-200 bg-white p-4">
+								<summary class="cursor-pointer text-sm font-semibold text-primary">{faq.question}</summary>
+								<p class="mt-2 text-sm text-slate-600">{faq.answer}</p>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</div>
+
+		<aside class="space-y-5 self-start">
+			<div class="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+				<h3 class="font-heading text-2xl font-semibold text-primary">Otros Servicios</h3>
+				<ul class="mt-3 space-y-2 text-sm">
+					<li><a class="flex justify-between rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50" href="/services/auditoria">Auditoría Externa <span>›</span></a></li>
+					<li><a class="flex justify-between rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50" href="/services/contabilidad-pymes">Contabilidad General <span>›</span></a></li>
+					<li><a class="flex justify-between rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50" href="/services/tributario">Peritaje Contable <span>›</span></a></li>
+					<li><a class="flex justify-between rounded-md border border-slate-200 px-3 py-2 hover:bg-slate-50" href="/services/nomina">Outsourcing Nómina <span>›</span></a></li>
+				</ul>
+			</div>
+
+			<div class="rounded-md bg-[#001A52] p-5 text-white shadow-sm  flex flex-col gap-y-3">
+				<h3 class="font-heading text-2xl font-semibold">¿Desea una evaluación preliminar?</h3>
+				<p class="mt-2 text-sm text-slate-200">Ofrecemos una sesión de diagnóstico de 15 minutos sin costo para nuevos clientes.</p>
+				<a href="/contact" class="mt-4 inline-flex w-full items-center justify-center rounded-md bg-[#E7C84A] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#001B4F] shadow-sm transition hover:bg-[#e0bd34]">
+					Solicitar sesión
+				</a>
+			</div>
+
+			<div class="rounded-md border border-slate-200 bg-white p-4 shadow-sm">
+				<p class="font-semibold text-primary">Luz Angela Parra, CPA</p>
+				<p class="text-xs uppercase tracking-[0.12em] text-slate-500">Fundadora</p>
+			</div>
+		</aside>
+		</div>
+	</section>
+</Layout>

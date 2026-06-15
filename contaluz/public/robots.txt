@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://contaluz-asesores.com/sitemap-index.xml

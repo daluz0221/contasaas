@@ -1,0 +1,153 @@
+---
+import Layout from "../layout/layout.astro";
+import { site } from "../config/site.config";
+import { breadcrumbSchema } from "../lib/structuredData";
+
+const whatsappUrl = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+---
+
+<Layout
+	title="Contacto | Agenda asesoría contable con Contaluz"
+	description="Agende una consultoría contable o tributaria con Contaluz por WhatsApp, teléfono o correo. Atención para pymes y personas naturales en Colombia."
+	canonical="/contact"
+	activeNav="contact"
+	structuredData={breadcrumbSchema([
+		{ name: "Inicio", path: "/" },
+		{ name: "Contacto", path: "/contact" },
+	])}
+>
+	<section class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:px-8 lg:grid-cols-2 lg:items-center">
+		<div class="space-y-4">
+			<h1 class="font-heading text-4xl font-bold leading-tight text-primary sm:text-5xl">Asesoría Profesional a su Alcance</h1>
+			<p class="max-w-xl text-sm text-slate-600 sm:text-base">
+				Estamos listos para transformar la gestión financiera de su empresa. Contáctenos para agendar una sesión estratégica personalizada.
+			</p>
+		</div>
+		<div class="relative min-h-[240px] overflow-hidden rounded-md bg-slate-200">
+			<img
+				src="https://images.unsplash.com/photo-1527576539890-dfa815648363?auto=format&fit=crop&w=900&q=80"
+				alt="Espacio de atención para una consultoría financiera"
+				width="900"
+				height="600"
+				loading="eager"
+				decoding="async"
+				class="absolute inset-0 h-full w-full object-cover"
+			/>
+		</div>
+	</section>
+
+	<section class="bg-surface py-12">
+		<div class="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+			<form id="contact-form" class="space-y-6 rounded-md border border-[#D3DAE5] bg-[#F7F9FC] p-6 shadow-[0_12px_30px_rgba(0,26,82,0.08)] sm:p-8" action="#" method="get">
+				<h2 class="font-heading text-3xl font-semibold text-primary">Envíenos un Mensaje</h2>
+				<div class="space-y-5">
+					<div class="grid gap-5 sm:grid-cols-2">
+						<label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+							<span class="block text-xs font-bold tracking-[0.14em]"> Nombre completo</span>
+							<input
+								type="text"
+								name="name"
+								autocomplete="name"
+								class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none"
+								placeholder="Juan Pérez"
+							/>
+						</label>
+						<label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+							<span class="block text-xs font-bold tracking-[0.14em]">Correo electrónico</span>
+							<input
+								type="email"
+								name="email"
+								autocomplete="email"
+								class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none"
+								placeholder="juan@empresa.com"
+							/>
+						</label>
+					</div>
+					<label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-5 block">
+						<span class="block text-xs font-bold tracking-[0.14em]">Teléfono de contacto</span>
+						<input
+							type="tel"
+							name="phone"
+							autocomplete="tel"
+							class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none"
+							placeholder="+57 300 000 0000"
+						/>
+					</label>
+					<label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+						<span class="block text-xs font-bold tracking-[0.14em]">Asunto o mensaje</span>
+						<textarea
+							name="message"
+							rows="5"
+							class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none"
+							placeholder="Describa brevemente su requerimiento financiero..."
+						></textarea>
+					</label>
+				</div>
+				<div class="space-y-4">
+					<label class="flex cursor-pointer items-start gap-3 text-xs leading-6 text-slate-600">
+						<input type="checkbox" name="privacy" required class="mt-0.5 size-4 shrink-0 border-slate-300 bg-white accent-primary" />
+						<span>
+							He leído y acepto la{" "}
+							<a href="/privacidad" class="font-semibold text-primary underline hover:text-[#001a4d]" target="_blank" rel="noopener noreferrer">política de privacidad</a>
+							{" "}y el{" "}
+							<a href="/tratamiento-datos" class="font-semibold text-primary underline hover:text-[#001a4d]" target="_blank" rel="noopener noreferrer">tratamiento de mis datos personales</a>
+							{" "}según la normativa vigente.
+						</span>
+					</label>
+				</div>
+				<button
+					type="submit"
+					aria-describedby="contact-form-hint"
+					class="mt-1 w-full rounded-md bg-[#001F5C] px-5 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_8px_20px_rgba(0,31,92,0.35)] transition hover:bg-[#001849]"
+				>
+					Enviar solicitud
+				</button>
+				<p id="contact-form-status" class="hidden rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900" role="status" aria-live="polite"></p>
+			</form>
+
+			<script is:inline>
+				(function () {
+					var form = document.getElementById("contact-form");
+					if (!form) return;
+					form.addEventListener("submit", function (e) {
+						e.preventDefault();
+						var status = document.getElementById("contact-form-status");
+						if (status) {
+							status.textContent =
+								"Gracias. El envío desde la web se activará próximamente; por ahora puede escribirnos por WhatsApp o al correo indicado.";
+							status.classList.remove("hidden");
+						}
+					});
+				})();
+			</script>
+
+			<div class="space-y-4">
+				<aside class="space-y-4 rounded-md bg-[#001F5C] p-5 text-white sm:p-6">
+					<h2 class="font-heading text-3xl font-semibold">Información Directa</h2>
+					<div class="space-y-3 text-sm">
+						<p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Llámenos</span> <a href={`tel:${site.contact.phone.replaceAll(" ", "")}`}>{site.contact.phone}</a></p>
+						<p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Correo</span> <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+						<p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Horario</span> {site.contact.workingHours}</p>
+					</div>
+					<a
+						href={whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex w-full items-center justify-center rounded-md bg-[#E7C84A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#001B4F] shadow-sm transition hover:bg-[#e0bd34]"
+					>
+						WhatsApp directo
+					</a>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<section class="border-y border-slate-200 bg-[#EDF1F6] py-12">
+		<div class="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+			<p class="text-[16px] font-semibold uppercase tracking-[0.22em] text-slate-500">Ética y transparencia</p>
+			<h2 class="mt-3 font-heading text-3xl font-semibold text-primary">
+				Su información financiera es tratada bajo los más altos estándares de confidencialidad y secreto profesional.
+			</h2>
+		</div>
+	</section>
+</Layout>
