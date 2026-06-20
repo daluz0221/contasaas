@@ -1,0 +1,123 @@
+{% extends "tenant_base.html" %}
+
+{% block content %}
+  <section class="relative overflow-hidden bg-primary text-white">
+    <img
+      src="{{ hero_image }}"
+      alt="Equipo revisando reportes financieros en una oficina"
+      width="1600"
+      height="1067"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover"
+    >
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,35,102,.93),rgba(0,35,102,.72))]" aria-hidden="true"></div>
+    <div class="relative mx-auto flex min-h-[62vh] w-full max-w-6xl items-center px-4 py-16 sm:px-6 md:min-h-[70vh] md:py-24">
+      <div class="max-w-2xl space-y-5">
+        <h1 class="font-heading text-4xl font-bold leading-tight sm:text-5xl">
+          Asesoria Contable y Tributaria con Rigor Profesional
+        </h1>
+        <p class="max-w-xl text-sm text-slate-100 sm:text-base">
+          Tranquilidad financiera para su pyme o perfil personal en Colombia. Cumplimiento normativo con cercania y experiencia.
+        </p>
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-md bg-[#E7C84A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#001B4F] shadow-sm transition hover:bg-[#e0bd34]">
+            Contactar por WhatsApp
+          </a>
+          <a href="/services" class="inline-flex items-center justify-center rounded-md border border-slate-200 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em]">
+            Ver servicios
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-[#001A52] text-white">
+    <div class="mx-auto grid w-full max-w-6xl gap-4 px-4 py-5 text-[10px] uppercase tracking-[0.12em] sm:px-6 md:grid-cols-3 md:items-center">
+      <p class="text-slate-200">Mas de 15 anos de trayectoria | T.P. 123456-T</p>
+      <p class="text-slate-300">Retail · HealthCare · Services</p>
+      <p class="text-slate-200 md:text-right">Bogota, Colombia</p>
+    </div>
+  </div>
+
+  {% include "components/economic_indicators.html" %}
+
+  <section class="bg-surface py-14">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="mb-8 text-center">
+        <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#745B00]">Proceso de trabajo</p>
+        <h2 class="font-heading text-3xl font-semibold text-primary">Onboarding claro desde el primer contacto</h2>
+      </div>
+
+      <div class="mx-auto max-w-4xl" data-onboarding-carousel>
+        <div class="flex items-center gap-4 sm:gap-6">
+          <button type="button" class="onboarding-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-primary shadow-sm transition hover:bg-slate-50" aria-label="Paso anterior">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+            </svg>
+          </button>
+
+          <div class="min-w-0 flex-1 overflow-hidden">
+            <div id="onboarding-track" class="flex w-[400%] transition-transform duration-300 ease-out motion-reduce:transition-none" style="transform: translateX(0%)">
+              {% for step in onboarding_steps %}
+                <div class="w-1/4 shrink-0 px-1">
+                  <div class="flex items-center justify-center gap-3">
+                    <h3 class="inline-flex w-fit rounded-md border border-slate-200 bg-white px-4 py-3 text-center font-heading text-xl font-semibold leading-tight text-primary sm:text-2xl">{{ step.title }}</h3>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <button type="button" class="onboarding-next flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-primary shadow-sm transition hover:bg-slate-50" aria-label="Siguiente paso">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="mt-5 flex justify-center gap-2" role="tablist" aria-label="Seleccionar paso de onboarding">
+          {% for step in onboarding_steps %}
+            <button type="button" class="onboarding-dot" data-index="{{ forloop.counter0 }}" aria-label="Paso {{ forloop.counter }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+    <div class="mb-8 text-center">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#745B00]">Nuestras Soluciones</p>
+      <h2 class="font-heading text-3xl font-semibold text-primary">Servicios Contables Especializados</h2>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {% for service in services %}
+        {% include "components/service_card.html" %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {% include "components/testimonials.html" %}
+
+  <section class="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
+    <div class="overflow-hidden rounded-md bg-[#001A52] shadow-xl lg:grid lg:grid-cols-2">
+      <div class="space-y-5 p-6 text-white sm:p-8">
+        <h2 class="font-heading text-3xl font-semibold">Hablemos de su futuro financiero</h2>
+        <p class="text-sm leading-6 text-white/90">Permitanos ser el respaldo contable que su empresa necesita para operar con cumplimiento y vision.</p>
+        <ul class="space-y-2 text-sm text-white/95">
+          <li>Lunes a Viernes: 8:00 AM - 6:00 PM</li>
+          <li><a href="tel:{{ phone_href }}">{{ site.contact.phone }}</a></li>
+          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        </ul>
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-md bg-[#1FC55E] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white">
+          Iniciar conversacion en WhatsApp
+        </a>
+      </div>
+      <div class="relative min-h-[250px] overflow-hidden bg-slate-200">
+        <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=1100&q=80" alt="" width="1100" height="734" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+        <div class="absolute inset-0 bg-[rgba(0,35,102,.32)]" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,39 @@
+<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+  <div class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-5 sm:px-8">
+    <a href="/" class="min-w-0 shrink font-heading text-lg font-bold text-primary sm:shrink-0 md:text-2xl" aria-label="Ir al inicio de Contaluz">
+      {{ site.branding.name }}
+    </a>
+    <nav class="hidden flex-1 items-center justify-center gap-6 md:flex" aria-label="Navegacion principal">
+      <a href="/" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'home' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Inicio</a>
+      <a href="/services" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'services' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Servicios</a>
+      <a href="/about" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'about' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Sobre mi</a>
+      <a href="/contact" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'contact' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Contacto</a>
+    </nav>
+    <div class="flex shrink-0 items-center gap-2 sm:gap-3">
+      <a
+        href="{{ whatsapp_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-primary px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shadow-sm ring-1 ring-primary transition hover:bg-[#001a4d] hover:ring-[#001a4d] sm:px-4 sm:text-[11px]"
+      >
+        Consultoria
+      </a>
+      <details class="group relative md:hidden">
+        <summary class="flex h-9 w-9 shrink-0 cursor-pointer list-none items-center justify-center rounded-md border border-slate-300 bg-white text-slate-800" aria-label="Abrir menu de navegacion">
+          <svg class="h-5 w-5 group-open:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="hidden h-5 w-5 group-open:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </summary>
+        <nav class="absolute right-0 z-30 mt-2 w-52 rounded-md border border-slate-200 bg-white p-2 shadow-xl" aria-label="Navegacion movil">
+          <a href="/" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Inicio</a>
+          <a href="/services" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Servicios</a>
+          <a href="/about" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Sobre mi</a>
+          <a href="/contact" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Contacto</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

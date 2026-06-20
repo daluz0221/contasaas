@@ -1,0 +1,39 @@
+<form id="contact-form" class="space-y-6 rounded-md border border-[#D3DAE5] bg-[#F7F9FC] p-6 shadow-[0_12px_30px_rgba(0,26,82,0.08)] sm:p-8" action="#" method="get">
+  <h2 class="font-heading text-3xl font-semibold text-primary">Envienos un Mensaje</h2>
+  <div class="space-y-5">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <span class="block text-xs font-bold tracking-[0.14em]"> Nombre completo</span>
+        <input type="text" name="name" autocomplete="name" class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none" placeholder="Juan Perez">
+      </label>
+      <label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+        <span class="block text-xs font-bold tracking-[0.14em]">Correo electronico</span>
+        <input type="email" name="email" autocomplete="email" class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none" placeholder="juan@empresa.com">
+      </label>
+    </div>
+    <label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500 mb-5 block">
+      <span class="block text-xs font-bold tracking-[0.14em]">Telefono de contacto</span>
+      <input type="tel" name="phone" autocomplete="tel" class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none" placeholder="+57 300 000 0000">
+    </label>
+    <label class="space-y-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-500">
+      <span class="block text-xs font-bold tracking-[0.14em]">Asunto o mensaje</span>
+      <textarea name="message" rows="5" class="w-full border border-[#CDD5E2] bg-[#EEF2F7] px-3 py-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-primary focus:outline-none" placeholder="Describa brevemente su requerimiento financiero..."></textarea>
+    </label>
+  </div>
+  <div class="space-y-4">
+    <label class="flex cursor-pointer items-start gap-3 text-xs leading-6 text-slate-600">
+      <input type="checkbox" name="privacy" required class="mt-0.5 size-4 shrink-0 border-slate-300 bg-white accent-primary">
+      <span>
+        He leido y acepto la
+        <a href="/privacidad" class="font-semibold text-primary underline hover:text-[#001a4d]" target="_blank" rel="noopener noreferrer">politica de privacidad</a>
+        y el
+        <a href="/tratamiento-datos" class="font-semibold text-primary underline hover:text-[#001a4d]" target="_blank" rel="noopener noreferrer">tratamiento de mis datos personales</a>
+        segun la normativa vigente.
+      </span>
+    </label>
+  </div>
+  <button type="submit" aria-describedby="contact-form-hint" class="mt-1 w-full rounded-md bg-[#001F5C] px-5 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_8px_20px_rgba(0,31,92,0.35)] transition hover:bg-[#001849]">
+    Enviar solicitud
+  </button>
+  <p id="contact-form-status" class="hidden rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900" role="status" aria-live="polite"></p>
+</form>

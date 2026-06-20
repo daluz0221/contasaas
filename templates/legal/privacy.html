@@ -1,0 +1,48 @@
+{% extends "tenant_base.html" %}
+
+{% block content %}
+  <section class="border-b border-slate-200 bg-[#001F5C] text-white">
+    <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-secondary">Documento legal</p>
+      <h1 class="mt-2 font-heading text-3xl font-bold leading-tight sm:text-4xl">{{ legal_heading }}</h1>
+      <p class="mt-3 text-sm text-white/85">
+        Documento elaborado bajo la legislacion colombiana vigente: articulo 15 de la Constitucion Politica, Ley Estatutaria 1581 de 2012, Decreto 1377 de 2013 y demas normas concordantes.
+      </p>
+      <p class="mt-4 text-[11px] uppercase tracking-[0.12em] text-slate-300">Ultima actualizacion: {{ legal_last_updated }}</p>
+    </div>
+  </section>
+
+  <section class="bg-surface py-12 sm:py-14">
+    <article class="mx-auto max-w-3xl space-y-8 px-4 sm:px-6">
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">1. Identificacion del Responsable del Tratamiento</h2>
+        <dl class="mt-4 space-y-2 text-sm text-slate-600">
+          <div><dt class="inline font-semibold text-slate-800">Razon social: </dt><dd class="inline">{{ site.branding.legal_name }}.</dd></div>
+          <div><dt class="inline font-semibold text-slate-800">Nombre comercial: </dt><dd class="inline">{{ site.branding.name }}.</dd></div>
+          <div><dt class="inline font-semibold text-slate-800">Profesional responsable: </dt><dd class="inline">{{ site.professional.full_name }}, {{ site.professional.title }} con tarjeta profesional {{ site.professional.tarjeta_jcc }}.</dd></div>
+          <div><dt class="inline font-semibold text-slate-800">Domicilio: </dt><dd class="inline">{{ site.professional.location.address_line }}, Republica de Colombia.</dd></div>
+          <div><dt class="inline font-semibold text-slate-800">Correo electronico: </dt><dd class="inline"><a class="text-primary underline hover:text-[#001a4d]" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</dd></div>
+          <div><dt class="inline font-semibold text-slate-800">Telefono / WhatsApp: </dt><dd class="inline">{{ site.contact.phone }}.</dd></div>
+        </dl>
+      </div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">2. Marco normativo aplicable</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">El tratamiento de datos personales se sujeta a la Constitucion Politica de Colombia, Ley 1581 de 2012, Ley 1266 de 2008, Decreto 1377 de 2013, Decreto Unico 1074 de 2015, lineamientos de la SIC y Ley 43 de 1990.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">3. Datos personales que se recolectan</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">Podran recolectarse datos de identificacion, contacto, informacion socioeconomica, contable, tributaria y datos tecnicos de navegacion necesarios para prestar el servicio y proteger el sitio.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">4. Finalidades del tratamiento</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">Atender consultas, gestionar cotizaciones, ejecutar servicios profesionales, cumplir obligaciones legales, responder requerimientos de autoridades, enviar comunicaciones autorizadas y mejorar la experiencia del sitio.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">5. Autorizacion del Titular</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">El tratamiento requiere autorizacion previa, expresa e informada del titular, manifestada por escrito, oralmente o mediante conductas inequivocas como aceptar formularios o remitir informacion voluntariamente.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">6. Conservacion de la informacion</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">Los datos se conservaran mientras subsista la finalidad autorizada y por los terminos adicionales exigidos por normas tributarias, contables y comerciales colombianas.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">7. Encargados y transferencia de datos</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">La informacion podra compartirse con encargados del tratamiento bajo contratos que aseguren confidencialidad y niveles adecuados de seguridad. No se realizan ventas de datos a terceros.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">8. Derechos del Titular</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">El titular podra conocer, actualizar, rectificar, solicitar prueba de autorizacion, ser informado del uso, presentar quejas, revocar autorizacion y acceder gratuitamente a sus datos.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">9. Procedimiento para ejercer los derechos</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">Las consultas y reclamos podran dirigirse a <a class="font-semibold text-primary underline hover:text-[#001a4d]" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>, indicando identificacion, solicitud y soportes.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">10. Seguridad y secreto profesional</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">{{ site.branding.name }} adopta medidas tecnicas, humanas y administrativas razonables. La informacion contable, tributaria y financiera esta amparada por la reserva profesional.</p></div>
+      <div class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8"><h2 class="font-heading text-xl font-semibold text-primary sm:text-2xl">11. Autoridad de control y vigencia</h2><p class="mt-3 text-sm leading-relaxed text-slate-600">La autoridad nacional competente es la Superintendencia de Industria y Comercio. La politica rige desde su publicacion y permanecera vigente hasta que sea modificada.</p></div>
+      <div class="rounded-md border border-slate-200 bg-[#001A52] p-6 text-white shadow-sm sm:p-8">
+        <h2 class="font-heading text-xl font-semibold sm:text-2xl">Documentos relacionados</h2>
+        <ul class="mt-4 space-y-2 text-sm text-white/90">
+          <li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/tratamiento-datos">Politica de tratamiento de datos personales</a></li>
+          <li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/cookies">Politica de cookies</a></li>
+          <li><a class="font-semibold text-secondary underline hover:text-[#e0bd34]" href="/terminos">Terminos y condiciones de uso</a></li>
+        </ul>
+      </div>
+    </article>
+  </section>
+{% endblock %}

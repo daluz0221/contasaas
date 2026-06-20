@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block body %}
+  <div class="min-h-screen">
+    {% include "components/navbar.html" %}
+    <main id="contenido">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "components/footer.html" %}
+  </div>
+{% endblock %}

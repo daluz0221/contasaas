@@ -1,0 +1,40 @@
+<section class="bg-surface py-14">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <h2 class="mb-8 text-center font-heading text-3xl font-semibold text-primary">Confianza que genera resultados</h2>
+    <div class="mx-auto max-w-3xl" data-testimonial-carousel>
+      <div class="flex items-center gap-4 sm:gap-6 md:gap-8">
+        <button type="button" class="testimonial-prev flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50" aria-label="Testimonio anterior">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path>
+          </svg>
+        </button>
+        <div class="min-w-0 flex-1 overflow-hidden rounded-md">
+          <div id="testimonial-track" class="flex w-[200%] transition-transform duration-300 ease-out motion-reduce:transition-none" style="transform: translateX(0%)">
+            {% for testimonial in testimonials %}
+              <article class="relative w-1/2 shrink-0 border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-6">
+                <span class="absolute left-5 top-4 text-3xl font-bold text-secondary" aria-hidden="true">"</span>
+                <p class="pt-4 text-sm italic leading-7 text-slate-700">"{{ testimonial.quote }}"</p>
+                <div class="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{{ testimonial.author }}</p>
+                    <p class="text-[11px] text-slate-500">{{ testimonial.role }}</p>
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+        <button type="button" class="testimonial-next flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white text-primary shadow-md transition hover:bg-slate-50" aria-label="Siguiente testimonio">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="mt-6 flex justify-center gap-2" role="tablist" aria-label="Seleccionar testimonio">
+        {% for testimonial in testimonials %}
+          <button type="button" class="testimonial-dot" data-index="{{ forloop.counter0 }}" aria-label="Testimonio {{ forloop.counter }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,44 @@
+{% extends "tenant_base.html" %}
+
+{% block content %}
+  <section class="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:px-8 lg:grid-cols-2 lg:items-center">
+    <div class="space-y-4">
+      <h1 class="font-heading text-4xl font-bold leading-tight text-primary sm:text-5xl">Asesoria Profesional a su Alcance</h1>
+      <p class="max-w-xl text-sm text-slate-600 sm:text-base">
+        Estamos listos para transformar la gestion financiera de su empresa. Contactenos para agendar una sesion estrategica personalizada.
+      </p>
+    </div>
+    <div class="relative min-h-[240px] overflow-hidden rounded-md bg-slate-200">
+      <img src="https://images.unsplash.com/photo-1527576539890-dfa815648363?auto=format&fit=crop&w=900&q=80" alt="Espacio de atencion para una consultoria financiera" width="900" height="600" loading="eager" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+    </div>
+  </section>
+
+  <section class="bg-surface py-12">
+    <div class="mx-auto grid w-full max-w-7xl gap-5 px-4 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+      {% include "components/contact_form.html" %}
+
+      <div class="space-y-4">
+        <aside class="space-y-4 rounded-md bg-[#001F5C] p-5 text-white sm:p-6">
+          <h2 class="font-heading text-3xl font-semibold">Informacion Directa</h2>
+          <div class="space-y-3 text-sm">
+            <p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Llamenos</span> <a href="tel:{{ phone_href }}">{{ site.contact.phone }}</a></p>
+            <p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Correo</span> <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+            <p><span class="block text-[10px] uppercase tracking-[0.14em] text-slate-300">Horario</span> {{ site.contact.working_hours }}</p>
+          </div>
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex w-full items-center justify-center rounded-md bg-[#E7C84A] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#001B4F] shadow-sm transition hover:bg-[#e0bd34]">
+            WhatsApp directo
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-slate-200 bg-[#EDF1F6] py-12">
+    <div class="mx-auto w-full max-w-4xl px-4 text-center sm:px-6">
+      <p class="text-[16px] font-semibold uppercase tracking-[0.22em] text-slate-500">Etica y transparencia</p>
+      <h2 class="mt-3 font-heading text-3xl font-semibold text-primary">
+        Su informacion financiera es tratada bajo los mas altos estandares de confidencialidad y secreto profesional.
+      </h2>
+    </div>
+  </section>
+{% endblock %}

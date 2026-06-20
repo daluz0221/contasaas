@@ -1,0 +1,25 @@
+<footer class="border-t border-slate-200 bg-neutral">
+  <div class="border-t border-slate-200/80">
+    <div class="mx-auto grid w-full max-w-6xl gap-3 px-4 py-4 sm:px-6 md:grid-cols-3">
+      {% for indicator in footer_indicators %}
+        <div class="rounded-md border border-slate-300/70 bg-slate-50/60 px-3 py-2 text-center">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-600">{{ indicator.label }}</p>
+          <p class="mt-1 font-heading text-lg font-semibold text-primary/95">{{ indicator.value }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <div class="space-y-1">
+      <p class="font-heading text-sm font-bold text-primary">{{ site.branding.legal_name }}</p>
+      <p class="text-[10px] text-slate-500">© 2026 {{ site.branding.legal_name }}. Todos los derechos reservados.</p>
+    </div>
+    <div class="flex flex-wrap gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.12em] text-slate-500">
+      <a href="/terminos" class="hover:text-primary">Terminos</a>
+      <a href="/privacidad" class="hover:text-primary">Privacidad</a>
+      <a href="/tratamiento-datos" class="hover:text-primary">Tratamiento de datos</a>
+      <a href="/cookies" class="hover:text-primary">Cookies</a>
+      <a href="/about" class="hover:text-primary">Etica profesional</a>
+    </div>
+  </div>
+</footer>
