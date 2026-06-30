@@ -98,7 +98,9 @@
     </div>
   </section>
 
-  {% include "components/testimonials.html" %}
+  {% if tenant.testimonials_enabled and testimonials %} {# cambios fase 2 #}
+    {% include "components/testimonials.html" %} {# cambios fase 2 #}
+  {% endif %} {# cambios fase 2 #}
 
   <section class="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6">
     <div class="overflow-hidden rounded-md bg-[#001A52] shadow-xl lg:grid lg:grid-cols-2">

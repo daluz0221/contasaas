@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 
 from .models import Domain, PageSeo, SeoSettings, SiteContent, Tenant, ThemeSettings, User
+from .services import clone_tenant  # cambios fase 2
 
 
 @admin.register(Tenant)
@@ -18,6 +19,15 @@ class TenantAdmin(admin.ModelAdmin):
     list_filter = ("is_active", "is_published", "is_template", "blog_enabled", "faq_enabled")
     search_fields = ("name", "slug", "owner__email")
     prepopulated_fields = {"slug": ("name",)}
+    actions = ("clone_template_tenant",)  # cambios fase 2
+
+    @admin.action(description="Clonar tenant plantilla")  # cambios fase 2
+    def clone_template_tenant(self, request, queryset):  # cambios fase 2
+        created = 0  # cambios fase 2
+        for tenant in queryset.filter(is_template=True):  # cambios fase 2
+            clone_tenant(tenant, f"{tenant.name} copia")  # cambios fase 2
+            created += 1  # cambios fase 2
+        self.message_user(request, f"Tenants clonados: {created}")  # cambios fase 2
 
 
 @admin.register(Domain)

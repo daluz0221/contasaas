@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %} {# cambio fase 3 #}
+
+{% block dashboard_content %} {# cambio fase 3 #}
+  <section class="rounded-md border border-slate-200 bg-white p-5"> {# cambio fase 3 #}
+    <div class="flex items-center justify-between"> {# cambio fase 3 #}
+      <h1 class="font-heading text-3xl font-semibold text-primary">Servicios</h1> {# cambio fase 3 #}
+      <a class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white" href="{% url 'dashboard:service_create' %}">Nuevo</a> {# cambio fase 3 #}
+    </div> {# cambio fase 3 #}
+    <div class="mt-5 space-y-2"> {# cambio fase 3 #}
+      {% for service in services %}<a class="block rounded border border-slate-200 p-3 hover:bg-slate-50" href="{% url 'dashboard:service_edit' service.pk %}">{{ service.title }} · {% if service.is_published %}Publicado{% else %}Oculto{% endif %}</a>{% empty %}<p>No hay servicios.</p>{% endfor %} {# cambio fase 3 #}
+    </div> {# cambio fase 3 #}
+  </section> {# cambio fase 3 #}
+{% endblock %} {# cambio fase 3 #}

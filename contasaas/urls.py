@@ -20,5 +20,6 @@ from django.urls import include, path
 
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
+    path('dashboard/', include('apps.dashboard.urls')),  # cambio fase 3
     path('', include('apps.content.urls')),
 ]

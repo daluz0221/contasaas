@@ -1,9 +1,12 @@
-from django.http import Http404
-from django.shortcuts import render
+from django.http import Http404, HttpResponse  # cambios fase 2
+from django.shortcuts import redirect, render  # cambios fase 2
 from django.utils.http import urlencode
+from django.views.decorators.http import require_POST  # cambios fase 2
 
-from apps.tenants.models import PageSeo
+from apps.tenants.models import Domain, PageSeo, normalize_host  # cambios fase 2
 
+from .features import feature_required  # cambios fase 2
+from .forms import LeadForm  # cambios fase 2
 from .models import FAQ, EconomicIndicator, Service, Testimonial
 from .seo import breadcrumb_schema, faq_page_schema, serialize_json_ld, service_schema
 from .site_context import build_site_dict
@@ -53,6 +56,7 @@ def base_context(request, page_key="home", canonical_path="/", **kwargs):
         "og_image": og_image,
         "og_type": "website",
         "robots_content": "noindex, nofollow" if noindex else "index, follow, max-image-preview:large",
+        "lead_form": LeadForm(),  # cambios fase 2
         "structured_data": [],
     }
     context.update(kwargs)
@@ -189,6 +193,7 @@ def contact(request):
             page_key="contact",
             active_nav="contact",
             canonical_path="/contact",
+            lead_form=LeadForm(),  # cambios fase 2
             structured_data=breadcrumb_schema(
                 site,
                 [
@@ -198,6 +203,25 @@ def contact(request):
             ),
         ),
     )
+
+
+@require_POST  # cambios fase 2
+@feature_required("lead_capture_enabled")  # cambios fase 2
+def submit_lead(request):  # cambios fase 2
+    tenant = current_tenant(request)  # cambios fase 2
+    form = LeadForm(request.POST)  # cambios fase 2
+    if form.is_valid():  # cambios fase 2
+        lead = form.save(commit=False)  # cambios fase 2
+        lead.tenant = tenant  # cambios fase 2
+        lead.consent = True  # cambios fase 2
+        lead.save()  # cambios fase 2
+        return redirect(f"{request.META.get('HTTP_REFERER', '/contact')}?lead=sent")  # cambios fase 2
+    return render(  # cambios fase 2
+        request,  # cambios fase 2
+        "pages/contact.html",  # cambios fase 2
+        base_context(request, page_key="contact", active_nav="contact", canonical_path="/contact", lead_form=form),  # cambios fase 2
+        status=400,  # cambios fase 2
+    )  # cambios fase 2
 
 
 def legal_page(request, page_key):
@@ -258,3 +282,33 @@ def legal_page(request, page_key):
             ),
         ),
     )
+
+
+def sitemap_xml(request):  # cambios fase 2
+    tenant = current_tenant(request)  # cambios fase 2
+    site = build_site_dict(tenant)  # cambios fase 2
+    paths = ["/", "/about", "/services", "/contact", "/privacidad", "/terminos", "/tratamiento-datos", "/cookies"]  # cambios fase 2
+    paths.extend(f"/services/{service.slug}" for service in published_services(tenant))  # cambios fase 2
+    body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']  # cambios fase 2
+    body.extend(f"<url><loc>{site['seo']['canonical']}{path}</loc></url>" for path in paths)  # cambios fase 2
+    body.append("</urlset>")  # cambios fase 2
+    return HttpResponse("\n".join(body), content_type="application/xml")  # cambios fase 2
+
+
+def robots_txt(request):  # cambios fase 2
+    tenant = current_tenant(request)  # cambios fase 2
+    site = build_site_dict(tenant)  # cambios fase 2
+    if not tenant.is_published:  # cambios fase 2
+        lines = ["User-agent: *", "Disallow: /"]  # cambios fase 2
+    else:  # cambios fase 2
+        lines = ["User-agent: *", "Allow: /", f"Sitemap: {site['seo']['canonical']}/sitemap.xml"]  # cambios fase 2
+    if tenant.seo_settings.robots_extra:  # cambios fase 2
+        lines.append(tenant.seo_settings.robots_extra)  # cambios fase 2
+    return HttpResponse("\n".join(lines), content_type="text/plain")  # cambios fase 2
+
+
+def caddy_ask(request):  # cambios fase 2
+    host = normalize_host(request.GET.get("domain", ""))  # cambios fase 2
+    allowed = Domain.objects.filter(host=host, tenant__is_active=True, is_verified=True).exists()  # cambios fase 2
+    status = 200 if allowed else 404  # cambios fase 2
+    return HttpResponse("ok" if allowed else "not found", status=status, content_type="text/plain")  # cambios fase 2

@@ -1,0 +1,14 @@
+# cambios fase 2
+{
+  # cambios fase 2
+  on_demand_tls { # cambios fase 2
+    ask http://127.0.0.1:8000/_caddy/ask # cambios fase 2
+  } # cambios fase 2
+} # cambios fase 2
+
+:443 { # cambios fase 2
+  tls { # cambios fase 2
+    on_demand # cambios fase 2
+  } # cambios fase 2
+  reverse_proxy 127.0.0.1:8000 # cambios fase 2
+} # cambios fase 2

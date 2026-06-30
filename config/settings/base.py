@@ -111,6 +111,7 @@ EMAIL_BACKEND = os.environ.get(
     "DJANGO_EMAIL_BACKEND",
     "django.core.mail.backends.console.EmailBackend",
 )
+DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "ContaSaaS <no-reply@localhost>")  # cambios fase 2
 
 ADMIN_URL = os.environ.get("ADMIN_URL", "admin/")
 PLATFORM_ADMIN_HOST = os.environ.get("PLATFORM_ADMIN_HOST", "admin.localhost")

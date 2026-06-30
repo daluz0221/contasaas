@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import FAQ, EconomicIndicator, Service, Testimonial
+from .models import FAQ, AuditLog, EconomicIndicator, Lead, Service, Testimonial  # cambio fase 3
 
 
 @admin.register(Service)
@@ -23,6 +23,22 @@ class TestimonialAdmin(admin.ModelAdmin):
     list_display = ("author", "tenant", "role", "order", "is_published")
     list_filter = ("tenant", "is_published")
     search_fields = ("author", "role", "quote", "tenant__name")
+
+
+@admin.register(Lead)  # cambios fase 2
+class LeadAdmin(admin.ModelAdmin):  # cambios fase 2
+    list_display = ("name", "tenant", "email", "phone", "status", "created_at")  # cambios fase 2
+    list_filter = ("tenant", "status", "consent")  # cambios fase 2
+    readonly_fields = ("created_at", "updated_at", "notified_at", "notification_error")  # cambios fase 2
+    search_fields = ("name", "email", "phone", "message", "tenant__name")  # cambios fase 2
+
+
+@admin.register(AuditLog)  # cambio fase 3
+class AuditLogAdmin(admin.ModelAdmin):  # cambio fase 3
+    list_display = ("action", "entity", "entity_id", "tenant", "actor", "created_at")  # cambio fase 3
+    list_filter = ("tenant", "action", "entity")  # cambio fase 3
+    readonly_fields = ("tenant", "actor", "action", "entity", "entity_id", "created_at")  # cambio fase 3
+    search_fields = ("action", "entity", "entity_id", "tenant__name", "actor__email")  # cambio fase 3
 
 
 @admin.register(EconomicIndicator)
