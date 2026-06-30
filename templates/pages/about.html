@@ -10,7 +10,7 @@
           Contadora Publica Autorizada
         </h1>
         <p class="mx-auto max-w-3xl text-sm leading-7 text-white/90 sm:text-base">
-          Con mas de 15 anos de experiencia liderando la estrategia financiera de empresas colombianas. Mi enfoque combina rigor tecnico con una vision humana.
+          {{ site_content.about_body }}
         </p>
         <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-center">
           <span class="rounded-md border border-white/20 bg-[#0B337E] px-4 py-3 text-xs"><strong>Tarjeta Profesional</strong><br>{{ site.professional.tarjeta_jcc }}</span>
@@ -71,7 +71,7 @@
       <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Reunion de asesoria contable con documentos financieros" width="900" height="600" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
     </div>
     <div class="space-y-4">
-      <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Por que Contaluz?</p>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Por que {{ site.branding.name }}?</p>
       <h2 class="font-heading text-4xl font-semibold text-primary">Mas que una contadora, un socio estrategico en su cumplimiento.</h2>
       <ul class="space-y-3 text-sm text-slate-700">
         <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-secondary bg-transparent text-[11px] font-bold text-secondary">✓</span><span><strong>Actualizacion Normativa Constante</strong> · Adaptacion inmediata a reformas tributarias nacionales y locales.</span></li>
@@ -85,10 +85,9 @@
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-8">
       <h2 class="text-center font-heading text-3xl font-semibold text-primary">Sectores de Especialidad</h2>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-md border border-slate-200 bg-white p-5 text-center text-sm font-medium text-primary">Inmobiliario</div>
-        <div class="rounded-md border border-slate-200 bg-white p-5 text-center text-sm font-medium text-primary">Salud &amp; IPS</div>
-        <div class="rounded-md border border-slate-200 bg-white p-5 text-center text-sm font-medium text-primary">Manufactura</div>
-        <div class="rounded-md border border-slate-200 bg-white p-5 text-center text-sm font-medium text-primary">Retail &amp; E-commerce</div>
+        {% for sector in site.sectors %}
+          <div class="rounded-md border border-slate-200 bg-white p-5 text-center text-sm font-medium text-primary">{{ sector }}</div>
+        {% endfor %}
       </div>
       <div class="mx-auto mt-10 max-w-4xl rounded-md bg-[#001F5C] p-8 text-center text-white shadow-lg">
         <h3 class="font-heading text-3xl font-semibold">Busca excelencia en su contabilidad?</h3>

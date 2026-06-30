@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 
+{% block head_extra %}
+  {% if theme %}
+    <style>
+      :root {
+        --color-primary: {{ theme.primary_color }};
+        --color-secondary: {{ theme.secondary_color }};
+      }
+    </style>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+
 {% block body %}
   <div class="min-h-screen">
     {% include "components/navbar.html" %}

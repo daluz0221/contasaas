@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ page_description }}">
-    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="{{ robots_content|default:'index, follow, max-image-preview:large' }}">
     <meta name="author" content="{{ site.professional.full_name }}">
     <meta name="theme-color" content="{{ site.branding.primary_color }}">
     <meta name="keywords" content="{{ keywords }}">
@@ -18,26 +18,7 @@
       <link rel="preload" as="image" href="{{ preload_image }}" fetchpriority="high">
     {% endif %}
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              primary: "#002366",
-              secondary: "#C5A021",
-              tertiary: "#2D5A27",
-              neutral: "#F8F9FA",
-              surface: "#EDEFF2",
-            },
-            fontFamily: {
-              heading: ["Noto Serif", "serif"],
-              body: ["Inter", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
     <link rel="stylesheet" href="{% static 'css/global.css' %}">
     <meta property="og:type" content="{{ og_type }}">
     <meta property="og:locale" content="es_CO">

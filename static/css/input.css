@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@source "../../templates";
+@source "../../apps";
+
+@theme {
+  --color-primary: #002366;
+  --color-secondary: #c5a021;
+  --color-tertiary: #2d5a27;
+  --color-neutral: #f8f9fa;
+  --color-surface: #edeff2;
+  --font-heading: "Noto Serif", serif;
+  --font-body: "Inter", sans-serif;
+  --z-60: 60;
+}
