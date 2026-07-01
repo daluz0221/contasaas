@@ -1,8 +1,11 @@
+from datetime import timedelta  # cambio fase 4
+
 from django.contrib.auth import get_user_model  # cambio fase 3
 from django.test import TestCase, override_settings  # cambio fase 3
 from django.urls import reverse  # cambio fase 3
+from django.utils import timezone  # cambio fase 4
 
-from apps.content.models import AuditLog, Lead, Service  # cambio fase 3
+from apps.content.models import AuditLog, Lead, Post, Service  # cambio fase 4
 from apps.tenants.models import Domain, SeoSettings, SiteContent, Tenant, ThemeSettings  # cambio fase 3
 
 
@@ -78,3 +81,43 @@ class DashboardAccessTests(TestCase):  # cambio fase 3
         self.assertEqual(response.status_code, 302)  # cambio fase 3
         self.assertEqual(lead.status, Lead.STATUS_MANAGED)  # cambio fase 3
         self.assertTrue(AuditLog.objects.for_tenant(self.tenant_a).filter(action="mark_lead_managed").exists())  # cambio fase 3
+
+    def test_overview_filters_metrics_by_date_range(self):  # cambio fase 4
+        old_lead = Lead.objects.create(tenant=self.tenant_a, name="Viejo", message="A", consent=True)  # cambio fase 4
+        Lead.objects.create(tenant=self.tenant_a, name="Nuevo", message="B", consent=True)  # cambio fase 4
+        old_lead.created_at = timezone.now() - timedelta(days=60)  # cambio fase 4
+        old_lead.save(update_fields=["created_at"])  # cambio fase 4
+        today = timezone.localdate().strftime("%Y-%m-%d")  # cambio fase 4
+        response = self.client.get(reverse("dashboard:overview"), {"start": today, "end": today}, HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertContains(response, "Leads en rango")  # cambio fase 4
+        self.assertContains(response, ">1</p>")  # cambio fase 4
+
+    def test_dashboard_blog_requires_flag(self):  # cambio fase 4
+        response = self.client.get(reverse("dashboard:posts"), HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertEqual(response.status_code, 404)  # cambio fase 4
+
+    def test_dashboard_blog_save_creates_audit_log(self):  # cambio fase 4
+        self.tenant_a.blog_enabled = True  # cambio fase 4
+        self.tenant_a.save(update_fields=["blog_enabled"])  # cambio fase 4
+        response = self.client.post(  # cambio fase 4
+            reverse("dashboard:post_create"),  # cambio fase 4
+            {  # cambio fase 4
+                "title": "Articulo",  # cambio fase 4
+                "slug": "articulo",  # cambio fase 4
+                "excerpt": "Extracto",  # cambio fase 4
+                "body": "Contenido",  # cambio fase 4
+                "cover_url": "",  # cambio fase 4
+                "category": "Tributario",  # cambio fase 4
+                "published_at": "",  # cambio fase 4
+                "status": Post.STATUS_PUBLISHED,  # cambio fase 4
+                "seo_title": "",  # cambio fase 4
+                "seo_description": "",  # cambio fase 4
+            },  # cambio fase 4
+            HTTP_HOST="tenant-a.test",  # cambio fase 4
+        )  # cambio fase 4
+
+        self.assertEqual(response.status_code, 302)  # cambio fase 4
+        self.assertTrue(Post.objects.for_tenant(self.tenant_a).filter(slug="articulo").exists())  # cambio fase 4
+        self.assertTrue(AuditLog.objects.for_tenant(self.tenant_a).filter(action="save_post").exists())  # cambio fase 4

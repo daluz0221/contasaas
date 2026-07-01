@@ -5,11 +5,12 @@ from django.core import mail  # cambios fase 2
 from django.core.management import call_command  # cambios fase 2
 from django.test import TestCase, override_settings
 from django.urls import reverse
+from django.utils import timezone  # cambio fase 4
 
 from apps.tenants.models import Domain, SeoSettings, SiteContent, Tenant, ThemeSettings
 from apps.tenants.services import clone_tenant as clone_tenant_service  # cambios fase 2
 
-from .models import EconomicIndicator, Lead, Service  # cambios fase 2
+from .models import EconomicIndicator, Lead, Post, Service  # cambio fase 4
 from .seed import seed_contaluz
 
 
@@ -196,3 +197,53 @@ class PublicPageSmokeTests(TestCase):
 
             with open(manifest, encoding="utf-8") as file:  # cambios fase 2
                 self.assertIn('"tenant": "tenant-a"', file.read())  # cambios fase 2
+
+    def test_blog_returns_404_when_flag_is_off(self):  # cambio fase 4
+        create_tenant("tenant-a", "tenant-a.test", "servicio-a")  # cambio fase 4
+        response = self.client.get(reverse("content:blog_index"), HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertEqual(response.status_code, 404)  # cambio fase 4
+
+    def test_blog_is_scoped_to_current_tenant(self):  # cambio fase 4
+        tenant_a = create_tenant("tenant-a", "tenant-a.test", "servicio-a")  # cambio fase 4
+        tenant_b = create_tenant("tenant-b", "tenant-b.test", "servicio-b")  # cambio fase 4
+        tenant_a.blog_enabled = True  # cambio fase 4
+        tenant_b.blog_enabled = True  # cambio fase 4
+        tenant_a.save(update_fields=["blog_enabled"])  # cambio fase 4
+        tenant_b.save(update_fields=["blog_enabled"])  # cambio fase 4
+        Post.objects.create(tenant=tenant_a, slug="post-a", title="Post A", excerpt="A", body="A", status=Post.STATUS_PUBLISHED, published_at=timezone.now())  # cambio fase 4
+        Post.objects.create(tenant=tenant_b, slug="post-b", title="Post B", excerpt="B", body="B", status=Post.STATUS_PUBLISHED, published_at=timezone.now())  # cambio fase 4
+        response = self.client.get(reverse("content:blog_index"), HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertContains(response, "Post A")  # cambio fase 4
+        self.assertNotContains(response, "Post B")  # cambio fase 4
+
+    def test_blog_detail_excludes_drafts_and_other_tenants(self):  # cambio fase 4
+        tenant_a = create_tenant("tenant-a", "tenant-a.test", "servicio-a")  # cambio fase 4
+        tenant_a.blog_enabled = True  # cambio fase 4
+        tenant_a.save(update_fields=["blog_enabled"])  # cambio fase 4
+        Post.objects.create(tenant=tenant_a, slug="draft", title="Draft", body="Borrador", status=Post.STATUS_DRAFT)  # cambio fase 4
+        response = self.client.get(reverse("content:blog_detail", kwargs={"slug": "draft"}), HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertEqual(response.status_code, 404)  # cambio fase 4
+
+    def test_sitemap_includes_only_published_blog_posts(self):  # cambio fase 4
+        tenant = create_tenant("tenant-a", "tenant-a.test", "servicio-a")  # cambio fase 4
+        tenant.blog_enabled = True  # cambio fase 4
+        tenant.save(update_fields=["blog_enabled"])  # cambio fase 4
+        Post.objects.create(tenant=tenant, slug="publicado", title="Publicado", body="Body", status=Post.STATUS_PUBLISHED, published_at=timezone.now())  # cambio fase 4
+        Post.objects.create(tenant=tenant, slug="borrador", title="Borrador", body="Body", status=Post.STATUS_DRAFT)  # cambio fase 4
+        response = self.client.get(reverse("content:sitemap"), HTTP_HOST="tenant-a.test")  # cambio fase 4
+
+        self.assertContains(response, "https://tenant-a.test/blog/publicado")  # cambio fase 4
+        self.assertNotContains(response, "borrador")  # cambio fase 4
+
+    def test_export_tenant_includes_blog_posts(self):  # cambio fase 4
+        tenant = create_tenant("tenant-a", "tenant-a.test", "servicio-a")  # cambio fase 4
+        Post.objects.create(tenant=tenant, slug="exportable", title="Exportable", body="Body")  # cambio fase 4
+        with TemporaryDirectory() as output:  # cambio fase 4
+            call_command("export_tenant", "tenant-a", "--output", output)  # cambio fase 4
+            data_path = Path(output) / "tenant-a" / "data.json"  # cambio fase 4
+
+            with open(data_path, encoding="utf-8") as file:  # cambio fase 4
+                self.assertIn("exportable", file.read())  # cambio fase 4

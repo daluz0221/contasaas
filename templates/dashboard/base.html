@@ -13,6 +13,7 @@
         <a class="block rounded px-3 py-2 {% if section == 'overview' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:overview' %}">Resumen</a> {# cambio fase 3 #}
         <a class="block rounded px-3 py-2 {% if section == 'content' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:content' %}">Contenido</a> {# cambio fase 3 #}
         <a class="block rounded px-3 py-2 {% if section == 'services' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:services' %}">Servicios</a> {# cambio fase 3 #}
+        {% if tenant.blog_enabled %}<a class="block rounded px-3 py-2 {% if section == 'posts' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:posts' %}">Blog</a>{% endif %} {# cambio fase 4 #}
         <a class="block rounded px-3 py-2 {% if section == 'faqs' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:faqs' %}">FAQ</a> {# cambio fase 3 #}
         <a class="block rounded px-3 py-2 {% if section == 'testimonials' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:testimonials' %}">Testimonios</a> {# cambio fase 3 #}
         <a class="block rounded px-3 py-2 {% if section == 'leads' %}bg-primary text-white{% endif %}" href="{% url 'dashboard:leads' %}">Leads</a> {# cambio fase 3 #}

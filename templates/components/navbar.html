@@ -6,6 +6,7 @@
     <nav class="hidden flex-1 items-center justify-center gap-6 md:flex" aria-label="Navegacion principal">
       <a href="/" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'home' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Inicio</a>
       <a href="/services" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'services' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Servicios</a>
+      {% if tenant.blog_enabled %}<a href="/blog" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'blog' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Blog</a>{% endif %} {# cambio fase 4 #}
       <a href="/about" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'about' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Sobre mi</a>
       <a href="/contact" class="text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors {% if active_nav == 'contact' %}text-[#002366] underline underline-offset-8{% else %}text-slate-500 hover:text-[#002366]{% endif %}">Contacto</a>
     </nav>
@@ -30,6 +31,7 @@
         <nav class="absolute right-0 z-30 mt-2 w-52 rounded-md border border-slate-200 bg-white p-2 shadow-xl" aria-label="Navegacion movil">
           <a href="/" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Inicio</a>
           <a href="/services" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Servicios</a>
+          {% if tenant.blog_enabled %}<a href="/blog" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Blog</a>{% endif %} {# cambio fase 4 #}
           <a href="/about" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Sobre mi</a>
           <a href="/contact" class="block rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100">Contacto</a>
         </nav>

@@ -4,7 +4,7 @@ from pathlib import Path  # cambios fase 2
 from django.core import serializers  # cambios fase 2
 from django.core.management.base import BaseCommand, CommandError  # cambios fase 2
 
-from apps.content.models import FAQ, Lead, Service, Testimonial  # cambios fase 2
+from apps.content.models import FAQ, Lead, Post, Service, Testimonial  # cambio fase 4
 from apps.tenants.models import Domain, PageSeo, SeoSettings, SiteContent, Tenant, ThemeSettings  # cambios fase 2
 
 
@@ -37,6 +37,7 @@ def collect_tenant_objects(tenant):  # cambios fase 2
     objects.extend(SeoSettings.objects.filter(tenant=tenant))  # cambios fase 2
     objects.extend(PageSeo.objects.for_tenant(tenant))  # cambios fase 2
     objects.extend(Service.objects.for_tenant(tenant))  # cambios fase 2
+    objects.extend(Post.objects.for_tenant(tenant))  # cambio fase 4
     objects.extend(FAQ.objects.for_tenant(tenant))  # cambios fase 2
     objects.extend(Testimonial.objects.for_tenant(tenant))  # cambios fase 2
     objects.extend(Lead.objects.for_tenant(tenant))  # cambios fase 2

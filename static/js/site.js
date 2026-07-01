@@ -98,16 +98,4 @@
       applyFilter(button.dataset.filter || "all");
     });
   });
-
-  var form = document.getElementById("contact-form");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var status = document.getElementById("contact-form-status");
-      if (status) {
-        status.textContent = "Gracias. El envio desde la web se activara proximamente; por ahora puede escribirnos por WhatsApp o al correo indicado.";
-        status.classList.remove("hidden");
-      }
-    });
-  }
 })();

@@ -1,0 +1,13 @@
+{% extends "dashboard/base.html" %} {# cambio fase 4 #}
+
+{% block dashboard_content %} {# cambio fase 4 #}
+  <section class="rounded-md border border-slate-200 bg-white p-5"> {# cambio fase 4 #}
+    <div class="flex items-center justify-between"> {# cambio fase 4 #}
+      <h1 class="font-heading text-3xl font-semibold text-primary">Blog</h1> {# cambio fase 4 #}
+      <a class="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white" href="{% url 'dashboard:post_create' %}">Nuevo articulo</a> {# cambio fase 4 #}
+    </div> {# cambio fase 4 #}
+    <div class="mt-5 space-y-2"> {# cambio fase 4 #}
+      {% for post in posts %}<a class="block rounded border border-slate-200 p-3 hover:bg-slate-50" href="{% url 'dashboard:post_edit' post.pk %}">{{ post.title }} · {{ post.status }}</a>{% empty %}<p>No hay articulos.</p>{% endfor %} {# cambio fase 4 #}
+    </div> {# cambio fase 4 #}
+  </section> {# cambio fase 4 #}
+{% endblock %} {# cambio fase 4 #}

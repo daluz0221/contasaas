@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import FAQ, AuditLog, EconomicIndicator, Lead, Service, Testimonial  # cambio fase 3
+from .models import FAQ, AuditLog, EconomicIndicator, Lead, Post, Service, Testimonial  # cambio fase 4
 
 
 @admin.register(Service)
@@ -39,6 +39,14 @@ class AuditLogAdmin(admin.ModelAdmin):  # cambio fase 3
     list_filter = ("tenant", "action", "entity")  # cambio fase 3
     readonly_fields = ("tenant", "actor", "action", "entity", "entity_id", "created_at")  # cambio fase 3
     search_fields = ("action", "entity", "entity_id", "tenant__name", "actor__email")  # cambio fase 3
+
+
+@admin.register(Post)  # cambio fase 4
+class PostAdmin(admin.ModelAdmin):  # cambio fase 4
+    list_display = ("title", "tenant", "status", "category", "published_at")  # cambio fase 4
+    list_filter = ("tenant", "status", "category")  # cambio fase 4
+    prepopulated_fields = {"slug": ("title",)}  # cambio fase 4
+    search_fields = ("title", "excerpt", "body", "tenant__name")  # cambio fase 4
 
 
 @admin.register(EconomicIndicator)

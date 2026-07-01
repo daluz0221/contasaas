@@ -1,14 +1,17 @@
+from datetime import datetime, timedelta  # cambio fase 4
+
 from django.contrib import messages  # cambio fase 3
 from django.contrib.auth.decorators import login_required  # cambio fase 3
 from django.http import Http404  # cambio fase 3
 from django.shortcuts import get_object_or_404, redirect, render  # cambio fase 3
+from django.utils import timezone  # cambio fase 4
 from django.views.decorators.http import require_POST  # cambio fase 3
 
 from apps.content.audit import log_action  # cambio fase 3
-from apps.content.models import FAQ, AuditLog, Lead, Service, Testimonial  # cambio fase 3
+from apps.content.models import FAQ, AuditLog, Lead, Post, Service, Testimonial  # cambio fase 4
 from apps.tenants.models import PageSeo  # cambio fase 3
 
-from .forms import FAQForm, PageSeoForm, ServiceForm, SiteContentForm, TestimonialForm  # cambio fase 3
+from .forms import FAQForm, PageSeoForm, PostForm, ServiceForm, SiteContentForm, TestimonialForm  # cambio fase 4
 
 
 def dashboard_tenant(request):  # cambio fase 3
@@ -30,17 +33,39 @@ def dashboard_context(request, **kwargs):  # cambio fase 3
 def overview(request):  # cambio fase 3
     tenant = dashboard_tenant(request)  # cambio fase 3
     leads = Lead.objects.for_tenant(tenant)  # cambio fase 3
+    start_date, end_date = metric_range(request)  # cambio fase 4
+    ranged_leads = leads.filter(created_at__date__gte=start_date, created_at__date__lte=end_date)  # cambio fase 4
     context = dashboard_context(  # cambio fase 3
         request,  # cambio fase 3
         section="overview",  # cambio fase 3
         total_leads=leads.count(),  # cambio fase 3
         new_leads=leads.filter(status=Lead.STATUS_NEW).count(),  # cambio fase 3
         managed_leads=leads.filter(status=Lead.STATUS_MANAGED).count(),  # cambio fase 3
+        range_start=start_date,  # cambio fase 4
+        range_end=end_date,  # cambio fase 4
+        range_total_leads=ranged_leads.count(),  # cambio fase 4
+        range_new_leads=ranged_leads.filter(status=Lead.STATUS_NEW).count(),  # cambio fase 4
+        range_managed_leads=ranged_leads.filter(status=Lead.STATUS_MANAGED).count(),  # cambio fase 4
         recent_leads=leads[:5],  # cambio fase 3
         services_count=Service.objects.for_tenant(tenant).count(),  # cambio fase 3
         audit_logs=AuditLog.objects.for_tenant(tenant)[:5],  # cambio fase 3
     )  # cambio fase 3
     return render(request, "dashboard/overview.html", context)  # cambio fase 3
+
+
+def metric_range(request):  # cambio fase 4
+    today = timezone.localdate()  # cambio fase 4
+    default_start = today - timedelta(days=30)  # cambio fase 4
+    start_date = parse_date_or_default(request.GET.get("start"), default_start)  # cambio fase 4
+    end_date = parse_date_or_default(request.GET.get("end"), today)  # cambio fase 4
+    return start_date, end_date  # cambio fase 4
+
+
+def parse_date_or_default(value, default):  # cambio fase 4
+    try:  # cambio fase 4
+        return datetime.strptime(value, "%Y-%m-%d").date() if value else default  # cambio fase 4
+    except ValueError:  # cambio fase 4
+        return default  # cambio fase 4
 
 
 @login_required  # cambio fase 3
@@ -75,6 +100,32 @@ def service_edit(request, pk=None):  # cambio fase 3
         messages.success(request, "Servicio guardado.")  # cambio fase 3
         return redirect("dashboard:services")  # cambio fase 3
     return render(request, "dashboard/form.html", dashboard_context(request, section="services", title="Servicio", form=form))  # cambio fase 3
+
+
+@login_required  # cambio fase 4
+def post_list(request):  # cambio fase 4
+    tenant = dashboard_tenant(request)  # cambio fase 4
+    if not tenant.blog_enabled:  # cambio fase 4
+        raise Http404("Blog no disponible.")  # cambio fase 4
+    posts = Post.objects.for_tenant(tenant)  # cambio fase 4
+    return render(request, "dashboard/posts.html", dashboard_context(request, section="posts", posts=posts))  # cambio fase 4
+
+
+@login_required  # cambio fase 4
+def post_edit(request, pk=None):  # cambio fase 4
+    tenant = dashboard_tenant(request)  # cambio fase 4
+    if not tenant.blog_enabled:  # cambio fase 4
+        raise Http404("Blog no disponible.")  # cambio fase 4
+    instance = get_object_or_404(Post.objects.for_tenant(tenant), pk=pk) if pk else Post(tenant=tenant)  # cambio fase 4
+    form = PostForm(request.POST or None, instance=instance)  # cambio fase 4
+    if request.method == "POST" and form.is_valid():  # cambio fase 4
+        post = form.save(commit=False)  # cambio fase 4
+        post.tenant = tenant  # cambio fase 4
+        post.save()  # cambio fase 4
+        log_action(request.user, "save_post", post)  # cambio fase 4
+        messages.success(request, "Articulo guardado.")  # cambio fase 4
+        return redirect("dashboard:posts")  # cambio fase 4
+    return render(request, "dashboard/form.html", dashboard_context(request, section="posts", title="Articulo", form=form))  # cambio fase 4
 
 
 @login_required  # cambio fase 3

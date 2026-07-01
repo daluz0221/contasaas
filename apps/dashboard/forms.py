@@ -1,6 +1,6 @@
 from django import forms  # cambio fase 3
 
-from apps.content.models import FAQ, Service, Testimonial  # cambio fase 3
+from apps.content.models import FAQ, Post, Service, Testimonial  # cambio fase 4
 from apps.tenants.models import PageSeo, SiteContent  # cambio fase 3
 
 
@@ -47,3 +47,9 @@ class PageSeoForm(forms.ModelForm):  # cambio fase 3
     class Meta:  # cambio fase 3
         model = PageSeo  # cambio fase 3
         fields = ["title", "description", "og_image", "noindex"]  # cambio fase 3
+
+
+class PostForm(forms.ModelForm):  # cambio fase 4
+    class Meta:  # cambio fase 4
+        model = Post  # cambio fase 4
+        fields = ["title", "slug", "excerpt", "body", "cover_url", "category", "published_at", "status", "seo_title", "seo_description"]  # cambio fase 4

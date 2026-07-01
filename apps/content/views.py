@@ -7,8 +7,14 @@ from apps.tenants.models import Domain, PageSeo, normalize_host  # cambios fase 
 
 from .features import feature_required  # cambios fase 2
 from .forms import LeadForm  # cambios fase 2
-from .models import FAQ, EconomicIndicator, Service, Testimonial
-from .seo import breadcrumb_schema, faq_page_schema, serialize_json_ld, service_schema
+from .models import FAQ, EconomicIndicator, Post, Service, Testimonial  # cambio fase 4
+from .seo import (  # cambio fase 4
+    blog_posting_schema,  # cambio fase 4
+    breadcrumb_schema,  # cambio fase 4
+    faq_page_schema,  # cambio fase 4
+    serialize_json_ld,  # cambio fase 4
+    service_schema,  # cambio fase 4
+)  # cambio fase 4
 from .site_context import build_site_dict
 
 
@@ -30,6 +36,10 @@ def published_services(tenant):
 
 def published_faqs(tenant):
     return FAQ.objects.for_tenant(tenant).filter(is_published=True)
+
+
+def published_posts(tenant):  # cambio fase 4
+    return Post.objects.for_tenant(tenant).filter(status=Post.STATUS_PUBLISHED)  # cambio fase 4
 
 
 def page_seo(tenant, page_key):
@@ -144,6 +154,51 @@ def services(request):
     )
 
 
+@feature_required("blog_enabled")  # cambio fase 4
+def blog_index(request):  # cambio fase 4
+    tenant = current_tenant(request)  # cambio fase 4
+    site = build_site_dict(tenant)  # cambio fase 4
+    posts = published_posts(tenant)  # cambio fase 4
+    return render(  # cambio fase 4
+        request,  # cambio fase 4
+        "blog/list.html",  # cambio fase 4
+        base_context(  # cambio fase 4
+            request,  # cambio fase 4
+            page_key="blog",  # cambio fase 4
+            active_nav="blog",  # cambio fase 4
+            canonical_path="/blog",  # cambio fase 4
+            posts=posts,  # cambio fase 4
+            structured_data=breadcrumb_schema(site, [{"name": "Inicio", "path": "/"}, {"name": "Blog", "path": "/blog"}]),  # cambio fase 4
+        ),  # cambio fase 4
+    )  # cambio fase 4
+
+
+@feature_required("blog_enabled")  # cambio fase 4
+def blog_detail(request, slug):  # cambio fase 4
+    tenant = current_tenant(request)  # cambio fase 4
+    site = build_site_dict(tenant)  # cambio fase 4
+    post = published_posts(tenant).filter(slug=slug).first()  # cambio fase 4
+    if not post:  # cambio fase 4
+        raise Http404("Articulo no encontrado")  # cambio fase 4
+    return render(  # cambio fase 4
+        request,  # cambio fase 4
+        "blog/detail.html",  # cambio fase 4
+        base_context(  # cambio fase 4
+            request,  # cambio fase 4
+            page_key=f"post:{slug}",  # cambio fase 4
+            active_nav="blog",  # cambio fase 4
+            canonical_path=f"/blog/{slug}",  # cambio fase 4
+            page_title=post.seo_title or f"{post.title} | {site['branding']['name']}",  # cambio fase 4
+            page_description=post.seo_description or post.excerpt,  # cambio fase 4
+            post=post,  # cambio fase 4
+            structured_data=[  # cambio fase 4
+                breadcrumb_schema(site, [{"name": "Inicio", "path": "/"}, {"name": "Blog", "path": "/blog"}, {"name": post.title, "path": f"/blog/{slug}"}]),  # cambio fase 4
+                blog_posting_schema(site, post),  # cambio fase 4
+            ],  # cambio fase 4
+        ),  # cambio fase 4
+    )  # cambio fase 4
+
+
 def service_detail(request, slug):
     tenant = current_tenant(request)
     site = build_site_dict(tenant)
@@ -208,6 +263,9 @@ def contact(request):
 @require_POST  # cambios fase 2
 @feature_required("lead_capture_enabled")  # cambios fase 2
 def submit_lead(request):  # cambios fase 2
+    print("================================")
+    print("me llaman bien")
+    print("================================")
     tenant = current_tenant(request)  # cambios fase 2
     form = LeadForm(request.POST)  # cambios fase 2
     if form.is_valid():  # cambios fase 2
@@ -289,6 +347,9 @@ def sitemap_xml(request):  # cambios fase 2
     site = build_site_dict(tenant)  # cambios fase 2
     paths = ["/", "/about", "/services", "/contact", "/privacidad", "/terminos", "/tratamiento-datos", "/cookies"]  # cambios fase 2
     paths.extend(f"/services/{service.slug}" for service in published_services(tenant))  # cambios fase 2
+    if tenant.blog_enabled:  # cambio fase 4
+        paths.append("/blog")  # cambio fase 4
+        paths.extend(f"/blog/{post.slug}" for post in published_posts(tenant))  # cambio fase 4
     body = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']  # cambios fase 2
     body.extend(f"<url><loc>{site['seo']['canonical']}{path}</loc></url>" for path in paths)  # cambios fase 2
     body.append("</urlset>")  # cambios fase 2

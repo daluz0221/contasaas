@@ -102,6 +102,34 @@ class AuditLog(TenantOwnedModel):  # cambio fase 3
         return f"{self.action} / {self.entity}"  # cambio fase 3
 
 
+class Post(TenantOwnedModel):  # cambio fase 4
+    STATUS_DRAFT = "draft"  # cambio fase 4
+    STATUS_PUBLISHED = "published"  # cambio fase 4
+    STATUS_CHOICES = [(STATUS_DRAFT, "Borrador"), (STATUS_PUBLISHED, "Publicado")]  # cambio fase 4
+    slug = models.SlugField(max_length=180)  # cambio fase 4
+    title = models.CharField(max_length=180)  # cambio fase 4
+    excerpt = models.CharField(max_length=260, blank=True)  # cambio fase 4
+    body = models.TextField()  # cambio fase 4
+    cover_url = models.URLField(blank=True)  # cambio fase 4
+    category = models.CharField(max_length=120, blank=True)  # cambio fase 4
+    published_at = models.DateTimeField(null=True, blank=True)  # cambio fase 4
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default=STATUS_DRAFT)  # cambio fase 4
+    seo_title = models.CharField(max_length=180, blank=True)  # cambio fase 4
+    seo_description = models.TextField(blank=True)  # cambio fase 4
+    updated_at = models.DateTimeField(auto_now=True)  # cambio fase 4
+
+    class Meta:  # cambio fase 4
+        ordering = ["-published_at", "-updated_at"]  # cambio fase 4
+        constraints = [models.UniqueConstraint(fields=["tenant", "slug"], name="unique_post_slug_per_tenant")]  # cambio fase 4
+
+    def __str__(self):  # cambio fase 4
+        return self.title  # cambio fase 4
+
+    @property  # cambio fase 4
+    def is_published(self):  # cambio fase 4
+        return self.status == self.STATUS_PUBLISHED  # cambio fase 4
+
+
 class EconomicIndicator(models.Model):
     key = models.SlugField(max_length=80, unique=True)
     label = models.CharField(max_length=120)

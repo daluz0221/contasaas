@@ -72,6 +72,18 @@ def service_schema(site, service):
         "serviceType": "Servicios contables y tributarios",
     }
 
+def blog_posting_schema(site, post):  # cambio fase 4
+    return {  # cambio fase 4
+        "@context": "https://schema.org",  # cambio fase 4
+        "@type": "BlogPosting",  # cambio fase 4
+        "headline": post.title,  # cambio fase 4
+        "description": post.excerpt or post.seo_description,  # cambio fase 4
+        "url": absolute_url(site, f"/blog/{post.slug}"),  # cambio fase 4
+        "datePublished": post.published_at.isoformat() if post.published_at else None,  # cambio fase 4
+        "dateModified": post.updated_at.isoformat(),  # cambio fase 4
+        "publisher": {"@id": absolute_url(site, "/#organization")},  # cambio fase 4
+    }  # cambio fase 4
+
 def faq_page_schema(faqs):
     return {
         "@context": "https://schema.org",

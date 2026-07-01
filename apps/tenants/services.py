@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model  # cambios fase 2
 from django.db import transaction  # cambios fase 2
 from django.utils.text import slugify  # cambios fase 2
 
-from apps.content.models import FAQ, Service, Testimonial  # cambios fase 2
+from apps.content.models import FAQ, Post, Service, Testimonial  # cambio fase 4
 
 from .models import Domain, PageSeo, Tenant  # cambios fase 2
 
@@ -33,6 +33,7 @@ def clone_tenant(source, name, owner_email=None, provisional_host=None):  # camb
     clone_one_to_one(source.seo_settings, tenant, "tenant")  # cambios fase 2
     clone_collection(PageSeo.objects.for_tenant(source), tenant)  # cambios fase 2
     clone_collection(Service.objects.for_tenant(source), tenant)  # cambios fase 2
+    clone_collection(Post.objects.for_tenant(source), tenant)  # cambio fase 4
     clone_collection(FAQ.objects.for_tenant(source), tenant)  # cambios fase 2
     clone_collection(Testimonial.objects.for_tenant(source), tenant)  # cambios fase 2
     if provisional_host:  # cambios fase 2
